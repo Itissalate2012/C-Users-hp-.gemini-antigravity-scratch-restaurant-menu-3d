@@ -2,6 +2,7 @@ import { CATEGORIES, MENU_ITEMS } from './data/menu.js';
 import { renderDishThumbnails } from './three/thumbnailRenderer.js';
 import { Dish3DViewer } from './three/dishViewer.js';
 import { openReceiptModal, buildConsolidatedTableOrder } from './utils/receipt.js';
+import { createOrder, fetchOrders } from './utils/orderStore.js';
 
 let activeCategory = 'all';
 let currentDish = null;
@@ -344,20 +345,12 @@ checkoutBtnEl.addEventListener('click', async () => {
 
   checkoutBtnEl.disabled = true;
   try {
-    const res = await fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ table, customerName, sessionId, items, total, notes })
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || 'Erreur serveur');
-    }
+    const order = await createOrder({ table, customerName, sessionId, items, total, notes });
 
     cart.clear();
     inputNotesEl.value = '';
     renderCart();
-    orderFeedbackEl.textContent = `Commande ${data.order.id} envoyée en cuisine !`;
+    orderFeedbackEl.textContent = `Commande ${order.id} envoyée en cuisine !`;
     orderFeedbackEl.classList.remove('hidden');
     await refreshMyOrders();
   } catch (err) {
@@ -371,13 +364,7 @@ checkoutBtnEl.addEventListener('click', async () => {
 async function refreshMyOrders() {
   try {
     const tableVal = inputTableEl.value.trim();
-    const query = tableVal
-      ? `table=${encodeURIComponent(tableVal)}`
-      : `sessionId=${encodeURIComponent(sessionId)}`;
-
-    const res = await fetch(`/api/orders?${query}`);
-    if (!res.ok) return;
-    const { orders } = await res.json();
+    const orders = await fetchOrders(tableVal ? { table: tableVal } : { sessionId });
     if (!orders || orders.length === 0) {
       activeOrdersBoxEl.classList.add('hidden');
       return;

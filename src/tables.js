@@ -7,7 +7,7 @@ const generateBtn = document.getElementById('generate-btn');
 const printBtn = document.getElementById('print-tables-btn');
 const gridEl = document.getElementById('tables-grid');
 
-baseUrlInput.value = `${window.location.origin}/index.html`;
+baseUrlInput.value = new URL('./index.html', window.location.href).href;
 
 async function initBaseUrl() {
   if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {

@@ -1,4 +1,5 @@
 import { openReceiptModal, buildConsolidatedTableOrder } from './utils/receipt.js';
+import { fetchOrders as fetchStoreOrders, updateOrderStatus, settleTable } from './utils/orderStore.js';
 
 const tablesSummaryEl = document.getElementById('tables-summary');
 const tablesSummaryListEl = document.getElementById('tables-summary-list');
@@ -40,11 +41,7 @@ function formatElapsed(ts) {
 }
 
 async function updateStatus(orderId, status) {
-  await fetch(`/api/orders/${encodeURIComponent(orderId)}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status })
-  });
+  await updateOrderStatus(orderId, status);
   await fetchOrders();
 }
 
@@ -110,9 +107,7 @@ function renderColumn(container, orders, actionLabel, actionClass, nextStatus) {
 
 async function fetchOrders() {
   try {
-    const res = await fetch('/api/orders');
-    if (!res.ok) return;
-    const { orders } = await res.json();
+    const orders = await fetchStoreOrders();
     lastOrders = orders;
 
     if (!firstLoad) {
@@ -179,11 +174,7 @@ function renderTablesSummary(orders) {
   tablesSummaryListEl.querySelectorAll('[data-table-settle]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const t = btn.dataset.tableSettle;
-      await fetch('/api/tables/settle', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ table: t })
-      });
+      await settleTable(t);
       await fetchOrders();
     });
   });
