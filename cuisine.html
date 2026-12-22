@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'Atelier 3D — Écran Cuisine (KDS)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/cuisine.css" />
+  </head>
+  <body>
+    <header class="kds-header">
+      <div class="kds-brand">
+        <span class="kds-badge">KDS</span>
+        <div>
+          <h1>Écran Cuisine — L'Atelier 3D</h1>
+          <p class="kds-sub">Réception des commandes en direct</p>
+        </div>
+      </div>
+
+      <div class="kds-actions">
+        <span id="kds-live" class="live-pill">● En ligne</span>
+        <a href="./tables.html" class="back-link">🏷️ Codes Tables</a>
+        <a href="./index.html" class="back-link">← Retour au Menu 3D</a>
+      </div>
+    </header>
+
+    <section id="tables-summary" class="tables-summary hidden" aria-label="Totaux par table">
+      <div class="summary-title">Addition cumulée par table :</div>
+      <div id="tables-summary-list" class="summary-list"></div>
+    </section>
+
+    <main class="kds-board">
+      <section class="kds-col">
+        <div class="col-header col-new">
+          <h2>Nouvelles</h2>
+          <span id="count-new" class="col-count">0</span>
+        </div>
+        <div id="list-new" class="ticket-list"></div>
+      </section>
+
+      <section class="kds-col">
+        <div class="col-header col-prep">
+          <h2>En préparation</h2>
+          <span id="count-prep" class="col-count">0</span>
+        </div>
+        <div id="list-prep" class="ticket-list"></div>
+      </section>
+
+      <section class="kds-col">
+        <div class="col-header col-ready">
+          <h2>Prêtes à servir</h2>
+          <span id="count-ready" class="col-count">0</span>
+        </div>
+        <div id="list-ready" class="ticket-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/cuisine.js"></script>
+  </body>
+</html>

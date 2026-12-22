@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'Atelier 3D — Menu Gastronomique Interactif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">3D</span>
+        <div>
+          <h1>L'Atelier 3D</h1>
+          <p class="subtitle">Bistronomie Interactive</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="table-badge" class="table-badge">Table : --</span>
+        <a href="./tables.html" target="_blank" class="kitchen-link" title="Codes-barres & QR des tables">
+          🏷️ Tables
+        </a>
+        <a href="./cuisine.html" target="_blank" class="kitchen-link" title="Ouvrir l'écran cuisine (KDS)">
+          🍳 Cuisine
+        </a>
+        <button id="cart-toggle" class="cart-btn" type="button" aria-label="Ouvrir le panier">
+          <span>Panier</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Expérience Culinaire Immersive</p>
+        <h2>Cliquez sur la photo d'un plat pour le découvrir en 3D</h2>
+        <p class="hero-desc">
+          Inspectez chaque création sous tous les angles, explorez ses ingrédients en vue éclatée
+          et commandez directement depuis votre table.
+        </p>
+      </section>
+
+      <nav id="category-tabs" class="category-tabs" aria-label="Catégories du menu"></nav>
+
+      <section id="menu-grid" class="menu-grid" aria-live="polite"></section>
+    </main>
+
+    <!-- Modal 3D -->
+    <div id="viewer-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-panel">
+        <button id="modal-close" class="modal-close" type="button" aria-label="Fermer la vue 3D">
+          ✕
+        </button>
+
+        <div class="modal-stage">
+          <div id="three-container" class="three-container"></div>
+          <div class="stage-hint">Glissez pour pivoter à 360° • Molette pour zoomer</div>
+
+          <div class="stage-controls">
+            <button id="btn-rotate" class="ctrl-btn active" type="button">⟳ Rotation auto</button>
+            <button id="btn-explode" class="ctrl-btn" type="button">✦ Vue éclatée</button>
+            <button id="btn-candle" class="ctrl-btn" type="button">🕯️ Ambiance bougie</button>
+            <button id="btn-reset" class="ctrl-btn" type="button">⌖ Recentrer</button>
+          </div>
+        </div>
+
+        <aside class="modal-info">
+          <div id="modal-tags" class="dish-tags"></div>
+          <h3 id="modal-title"></h3>
+          <div class="modal-meta">
+            <span id="modal-price" class="modal-price"></span>
+            <span id="modal-stats" class="modal-stats"></span>
+          </div>
+          <p id="modal-desc" class="modal-desc"></p>
+
+          <div class="ingredients-box">
+            <h4>Composition du Chef</h4>
+            <ul id="modal-ingredients" class="ingredients-list"></ul>
+          </div>
+
+          <button id="modal-add-cart" class="primary-btn" type="button">
+            Ajouter à la commande
+          </button>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Panier Drawer -->
+    <aside id="cart-drawer" class="drawer hidden" aria-label="Votre commande">
+      <div class="drawer-backdrop" id="drawer-backdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h3>Votre Commande</h3>
+          <button id="cart-close" class="icon-btn" type="button" aria-label="Fermer le panier">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div id="active-orders-box" class="active-orders-box hidden">
+          <h4>Suivi en cuisine</h4>
+          <div id="active-orders-list" class="active-orders-list"></div>
+        </div>
+        <div class="drawer-footer">
+          <div class="requester-fields">
+            <div class="field-row">
+              <label for="input-table">Table</label>
+              <input id="input-table" type="text" placeholder="Ex: 12" maxlength="10" />
+            </div>
+            <div class="field-row">
+              <label for="input-name">Nom (optionnel)</label>
+              <input id="input-name" type="text" placeholder="Ex: Youssef" maxlength="40" />
+            </div>
+          </div>
+          <input
+            id="input-notes"
+            class="notes-input"
+            type="text"
+            placeholder="Allergies, cuisson, remarque cuisine..."
+            maxlength="120"
+          />
+          <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cart-total">0 DH</strong>
+          </div>
+          <button id="checkout-btn" class="primary-btn" type="button">
+            Envoyer en cuisine
+          </button>
+          <p id="order-feedback" class="order-feedback hidden"></p>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

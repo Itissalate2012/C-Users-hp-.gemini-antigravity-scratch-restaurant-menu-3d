@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'Atelier 3D — Codes-barres & QR Tables</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/tables.css" />
+  </head>
+  <body>
+    <header class="tables-header no-print">
+      <div>
+        <h1>Codes-barres & QR Codes des Tables</h1>
+        <p>Générez et imprimez les fiches d'accès au Menu 3D par numéro de table</p>
+      </div>
+
+      <div class="header-actions">
+        <a href="./index.html" class="nav-btn">← Menu 3D</a>
+        <a href="./cuisine.html" class="nav-btn">🍳 Cuisine</a>
+        <button id="print-tables-btn" class="primary-btn" type="button">🖨️ Imprimer les fiches</button>
+      </div>
+    </header>
+
+    <section class="controls-bar no-print">
+      <label>
+        De la table
+        <input id="table-start" type="number" min="1" max="200" value="1" />
+      </label>
+      <label>
+        À la table
+        <input id="table-end" type="number" min="1" max="200" value="12" />
+      </label>
+      <label class="url-label">
+        URL du menu
+        <input id="base-url" type="text" />
+      </label>
+      <button id="generate-btn" class="secondary-btn" type="button">Actualiser</button>
+    </section>
+
+    <main id="tables-grid" class="tables-grid"></main>
+
+    <script type="module" src="./src/tables.js"></script>
+  </body>
+</html>
